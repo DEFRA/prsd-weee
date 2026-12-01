@@ -18,11 +18,13 @@
         private readonly Func<IWeeeClient> apiClient;
         private const int pageSize = 10;
         private readonly BreadcrumbService breadcrumb;
+        private readonly ConfigurationService configurationService;
 
-        public RemovePCSRecordsController(Func<IWeeeClient> apiClient, BreadcrumbService breadcrumb)
+        public RemovePCSRecordsController(Func<IWeeeClient> apiClient, BreadcrumbService breadcrumb, ConfigurationService configurationService)
         {
             this.apiClient = apiClient;
             this.breadcrumb = breadcrumb;
+            this.configurationService = configurationService;
         }
 
         [HttpGet]
@@ -144,7 +146,8 @@
 
         private async Task<List<SelectListItem>> GetAllYears(IWeeeClient client)
         {
-            var request = new GetSchemeComplianceYearsExceedingRetentionPeriod();
+            int retentionPeriod = configurationService.CurrentConfiguration.RetentionPeriod;
+            var request = new GetSchemeComplianceYearsExceedingRetentionPeriod(retentionPeriod);
             var complianceYears = await client.SendAsync(User.GetAccessToken(), request);
 
             return complianceYears.Select(x => new SelectListItem { Value = x.ToString(), Text = x.ToString() })

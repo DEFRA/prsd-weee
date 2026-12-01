@@ -2,12 +2,14 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+-- =============================================================================
 -- Create date: 2026 Aug 19
 -- Modified date: 2026 Aug 19
 -- Description:	This stored procedure aggregates Compliance Years from 
 --				multiple sources which exceded the retention period of 7 years.
--- =============================================
+-- =============================================================================
 CREATE PROCEDURE [PCS].[spgSchemeComplianceYearsExceedingRetentionPeriod]
+	@RetentionPeriod INT
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -19,7 +21,7 @@ BEGIN
 	WHERE	
 		mu.ComplianceYear IS NOT NULL
 	AND		
-		mu.ComplianceYear < YEAR(GETDATE()) - 7
+		mu.ComplianceYear < YEAR(GETDATE()) - @RetentionPeriod
 
 	UNION
 
@@ -30,7 +32,7 @@ BEGIN
 	WHERE	
 		os.ComplianceYear IS NOT NULL
 	AND		
-		os.ComplianceYear < YEAR(GETDATE()) - 7
+		os.ComplianceYear < YEAR(GETDATE()) - @RetentionPeriod
 
 	UNION
 
@@ -41,7 +43,7 @@ BEGIN
 	WHERE	
 	dru.ComplianceYear IS NOT NULL
 	AND	
-		dru.ComplianceYear < YEAR(GETDATE()) - 7
+		dru.ComplianceYear < YEAR(GETDATE()) - @RetentionPeriod
 
 	UNION
 
@@ -52,7 +54,7 @@ BEGIN
 	WHERE	
 		dr.ComplianceYear IS NOT NULL
 	AND		
-		dr.ComplianceYear < YEAR(GETDATE()) - 7
+		dr.ComplianceYear < YEAR(GETDATE()) - @RetentionPeriod
 
 	UNION
 
@@ -63,7 +65,8 @@ BEGIN
 	WHERE	
 		rp.ComplianceYear IS NOT NULL
 	AND		
-		rp.ComplianceYear < YEAR(GETDATE()) - 7
+		rp.ComplianceYear < YEAR(GETDATE()) - @RetentionPeriod
 
+	ORDER BY ComplianceYear ASC;
 END
 GO

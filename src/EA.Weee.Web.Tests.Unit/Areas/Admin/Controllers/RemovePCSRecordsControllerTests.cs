@@ -24,13 +24,14 @@
         private readonly IWeeeClient weeeClient;
         private readonly BreadcrumbService breadcrumbService;
         private readonly RemovePCSRecordsController controller;
+        private readonly ConfigurationService configurationService;
 
         public RemovePCSRecordsControllerTests()
         {
             weeeClient = A.Fake<IWeeeClient>();
             breadcrumbService = A.Fake<BreadcrumbService>();
 
-            controller = new RemovePCSRecordsController(() => weeeClient, breadcrumbService);
+            controller = new RemovePCSRecordsController(() => weeeClient, breadcrumbService, configurationService);
         }
 
         [Fact]

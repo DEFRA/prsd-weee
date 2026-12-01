@@ -26,7 +26,7 @@
         Task<List<ProducerEeeCsvData>> SpgProducerEeeCsvData(int complianceYear, Guid? schemeId, string obligationType,
             bool directRegistrantFilter, bool filterBySchemes);
 
-        Task<List<int>> SpgSchemeComplianceYearsExceedingRetentionPeriod();
+        Task<List<int>> SpgSchemeComplianceYearsExceedingRetentionPeriod(int retentionPeriod);
 
         Task<List<string>> SpgSchemeNamesForComplianceYear(int? complianceYear);
 

@@ -34,7 +34,7 @@
         {
             authorization.EnsureCanAccessInternalArea();
 
-            var years = await dataAccess.GetItemsAsync();
+            var years = await dataAccess.GetItemsAsync(request);
 
             return years;
         }

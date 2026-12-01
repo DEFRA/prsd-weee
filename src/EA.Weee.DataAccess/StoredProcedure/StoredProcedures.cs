@@ -260,11 +260,13 @@
                 .ToListAsync();
         }
 
-        public async Task<List<int>> SpgSchemeComplianceYearsExceedingRetentionPeriod()
+        public async Task<List<int>> SpgSchemeComplianceYearsExceedingRetentionPeriod(int retentionPeriod)
         {
+            var retentionPeriodParameter = new SqlParameter("@RetentionPeriod", retentionPeriod);
+
             return await context.Database
-                .SqlQuery<int>("[PCS].[spgSchemeComplianceYearsExceedingRetentionPeriod]")
-                .ToListAsync();
+                                .SqlQuery<int>("[PCS].[spgSchemeComplianceYearsExceedingRetentionPeriod] @RetentionPeriod", retentionPeriodParameter)
+                                .ToListAsync();
         }
 
         public async Task<List<string>> SpgSchemeNamesForComplianceYear(int? complianceYear)
@@ -272,8 +274,8 @@
             var complianceYearParameter = new SqlParameter("@ComplianceYear", (object)complianceYear ?? DBNull.Value);
 
             return await context.Database
-                .SqlQuery<string>("[PCS].[spgSchemeNamesForComplianceYear] @ComplianceYear", complianceYearParameter)
-                .ToListAsync();
+                                .SqlQuery<string>("[PCS].[spgSchemeNamesForComplianceYear] @ComplianceYear", complianceYearParameter)
+                                .ToListAsync();
         }
 
         public async Task<List<SchemeDataExceedingRetentionPeriod>> SpgSchemeDataByNameAndComplianceYear(int? complianceYear, string schemeName, string userId)
