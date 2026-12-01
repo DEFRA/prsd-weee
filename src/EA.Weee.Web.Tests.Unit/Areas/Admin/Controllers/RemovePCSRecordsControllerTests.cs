@@ -30,6 +30,7 @@
         {
             weeeClient = A.Fake<IWeeeClient>();
             breadcrumbService = A.Fake<BreadcrumbService>();
+            configurationService = A.Fake<ConfigurationService>();
 
             controller = new RemovePCSRecordsController(() => weeeClient, breadcrumbService, configurationService);
         }

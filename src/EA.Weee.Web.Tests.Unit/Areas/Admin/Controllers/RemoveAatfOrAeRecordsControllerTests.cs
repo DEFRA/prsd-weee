@@ -30,8 +30,7 @@
             apiClient = A.Fake<IWeeeClient>();
             breadcrumb = new BreadcrumbService();
             mapper = A.Fake<IMapper>();
-
-            configurationService = CreateConfigurationService();
+            configurationService = A.Fake<ConfigurationService>();
 
             controller = new RemoveAatfOrAeRecordsController(() => apiClient,
                                                                    breadcrumb,
@@ -64,11 +63,6 @@
             A.CallTo(() => httpContext.User).Returns(principal);
 
             controller.ControllerContext = new ControllerContext(httpContext, new RouteData(), controller);
-        }
-
-        private static ConfigurationService CreateConfigurationService()
-        {
-            return A.Fake<ConfigurationService>();
         }
 
         private RemoveAatfOrAeRecordConfirmViewModel CreateConfirmationModel()
