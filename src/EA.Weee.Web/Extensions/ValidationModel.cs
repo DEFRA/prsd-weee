@@ -50,7 +50,7 @@
                     var fullMemberName = string.IsNullOrEmpty(prefix) ? memberName : $"{prefix}.{memberName}";
 
                     if (!modelState.ContainsKey(fullMemberName) ||
-                        !modelState[fullMemberName].Errors.Any(e => e.ErrorMessage == validationResult.ErrorMessage))
+                        (!modelState[fullMemberName].Errors.Any(e => e.ErrorMessage == validationResult.ErrorMessage) && modelState[fullMemberName].Errors.Count() == 0))
                     {
                         modelState.AddModelError(fullMemberName, validationResult.ErrorMessage);
                     }

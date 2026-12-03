@@ -56,12 +56,6 @@
                 var retenctionPeriodYear = DateTime.UtcNow.Year - filter.RetenctionPeriod;
 
                 query = query.Where(x => x.ComplianceYear <= retenctionPeriodYear);
-
-                //var currentYear = DateTime.UtcNow.Year;
-                //var startYear = currentYear - filter.RetenctionPeriod;
-
-                //query = query.Where(x => x.ComplianceYear >= startYear &&
-                //                         x.ComplianceYear <= currentYear);
             }
 
             if (filter.SelectedStatus.HasValue)
