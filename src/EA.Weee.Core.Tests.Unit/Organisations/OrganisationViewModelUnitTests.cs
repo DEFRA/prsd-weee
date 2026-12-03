@@ -157,10 +157,10 @@
 
             // Assert
             stringLengthAttr.Should().NotBeNull()
-                .And.Subject.As<StringLengthAttribute>().MaximumLength.Should().Be(CommonMaxFieldLengths.DefaultString);
+                .And.Subject.As<StringLengthAttribute>().MaximumLength.Should().Be(CommonMaxFieldLengths.ExtraLongDefaultString);
 
             displayNameAttr.Should().NotBeNull()
-                .And.Subject.As<System.ComponentModel.DisplayNameAttribute>().DisplayName.Should().Be("If you are registering as an authorised representative of a non-UK established organisation, enter the brands they place on the market.");
+                .And.Subject.As<System.ComponentModel.DisplayNameAttribute>().DisplayName.Should().Be("EEE brand names");
         }
 
         [Fact]
